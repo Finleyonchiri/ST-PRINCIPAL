@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admission - St. George School Sikri</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #1e40af;
+      --primary-dark: #1e3a8a;
+      --primary-light: #dbeafe;
+      --secondary: #0891b2;
+      --success: #16a34a;
+      --warning: #ea580c;
+      --danger: #dc2626;
+      --light: #f8fafc;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-400: #9ca3af;
+      --gray: #64748b;
+      --dark: #1f2937;
+      --darker: #0f172a;
+      --border-radius: 12px;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.12);
+      --gradient-primary: linear-gradient(135deg, var(--primary) 0%, #2563eb 100%);
+      --gradient-secondary: linear-gradient(135deg, var(--secondary) 0%, #0ea5e9 100%);
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: linear-gradient(135deg, #f0f4f8 0%, #e9ecef 100%);
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    /* Header Styles */
+    .header {
+      background: var(--gradient-primary);
+      color: white;
+      padding: 20px 30px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 4px solid var(--secondary);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('https://sgmss.sc.ke/wp-content/uploads/elementor/thumbs/PNG-Logo-qchy02pckq3s0vk60xdmatrc6m4wqee1pn7vw5dkw0.png') no-repeat left 20px center;
+      background-size: 180px auto;
+      opacity: 0.1;
+      pointer-events: none;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .school-logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-image {
+      height: 60px;
+      width: auto;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    }
+
+    .school-tagline {
+      font-size: 0.85rem;
+      opacity: 0.9;
+      font-style: italic;
+      background: rgba(255,255,255,0.1);
+      padding: 4px 12px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .header-divider {
+      width: 2px;
+      height: 40px;
+      background: rgba(255,255,255,0.3);
+    }
+
+    .teacher-welcome {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      background: rgba(255,255,255,0.1);
+      padding: 8px 16px;
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .teacher-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255,255,255,0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .teacher-avatar:hover {
+      transform: scale(1.05);
+    }
+
+    .teacher-details h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .teacher-details p {
+      margin: 0;
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .logout-btn {
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: white;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(10px);
+    }
+
+    .logout-btn:hover {
+      background: rgba(255,255,255,0.3);
+      border-color: rgba(255,255,255,0.5);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    /* Main Container */
+    .dashboard-container {
+      display: flex;
+      height: calc(100vh - 80px);
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      background: white;
+      border-right: 1px solid var(--gray-200);
+      padding: 30px 0;
+      overflow-y: auto;
+      box-shadow: inset -2px 0 10px rgba(0,0,0,0.03);
+      position: relative;
+    }
+
+    .sidebar::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 2px;
+      height: 100%;
+      background: var(--gradient-primary);
+      opacity: 0.1;
+    }
+
+    .sidebar-section {
+      padding: 15px 20px;
+    }
+
+    .sidebar-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gray-400);
+      padding: 0 16px 12px;
+      display: block;
+    }
+
+    .nav-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .nav-item {
+      margin: 4px 0;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      padding: 12px 20px;
+      color: var(--gray);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      border-left: 4px solid transparent;
+      position: relative;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .nav-link svg {
+      width: 22px;
+      height: 22px;
+      margin-right: 12px;
+      flex-shrink: 0;
+      stroke-width: 2;
+    }
+
+    .nav-link:hover {
+      background: var(--gray-50);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      padding-left: 24px;
+    }
+
+    .nav-link.active {
+      background: linear-gradient(90deg, rgba(30, 64, 175, 0.1) 0%, transparent 100%);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 600;
+      padding-left: 24px;
+    }
+
+    .nav-link.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--gradient-primary);
+      border-radius: 0 2px 2px 0;
+    }
+
+    .sidebar-footer {
+      padding: 20px;
+      border-top: 1px solid var(--gray-200);
+      margin-top: 30px;
+    }
+
+    .logout-sidebar-btn {
+      width: 100%;
+      padding: 14px 16px;
+      background: linear-gradient(135deg, var(--danger) 0%, #dc2626 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.2);
+    }
+
+    .logout-sidebar-btn:hover {
+      background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--gray-50);
+    }
+
+    .content-wrapper {
+      flex: 1;
+      overflow-y: auto;
+      padding: 30px;
+      background: linear-gradient(135deg, var(--gray-50) 0%, #f8fafc 100%);
+    }
+
+    .breadcrumb-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 25px;
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+
+    .breadcrumb-area span {
+      color: var(--gray-400);
+    }
+
+    .breadcrumb-area .active {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .content-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--primary);
+    }
+
+    .content-header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--darker);
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .permission-badge {
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .permission-granted {
+      background: linear-gradient(135deg, var(--success) 0%, #22c55e 100%);
+      color: white;
+    }
+
+    .permission-denied {
+      background: linear-gradient(135deg, var(--warning) 0%, #f97316 100%);
+      color: white;
+    }
+
+    /* Permission Banner */
+    .permission-banner {
+      background: linear-gradient(135deg, rgba(234, 88, 12, 0.1) 0%, rgba(234, 88, 12, 0.05) 100%);
+      border-left: 4px solid var(--warning);
+      padding: 25px 30px;
+      border-radius: var(--border-radius);
+      margin-bottom: 30px;
+      color: var(--warning);
+      font-family: 'Poppins', sans-serif;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .permission-banner h3 {
+      color: var(--warning);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .permission-banner p {
+      margin-bottom: 5px;
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+
+    .permission-banner i {
+      font-size: 1.5rem;
+    }
+
+    /* Form Styles */
+    .form-label {
+      font-weight: 500;
+      color: var(--darker);
+      margin-bottom: 8px;
+      display: block;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .form-control, .form-select {
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 1rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: all 0.3s ease;
+      background: white;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.15);
+      transform: translateY(-1px);
+    }
+
+    .profile-picture-preview {
+      width: 160px;
+      height: 160px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 4px solid var(--primary-light);
+      margin-bottom: 15px;
+      display: block;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+    }
+
+    .profile-picture-preview:hover {
+      transform: scale(1.02);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .content-area {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 40px;
+      box-shadow: var(--shadow);
+      animation: slideIn 0.4s ease;
+      border: 1px solid var(--gray-200);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .content-area::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient-primary);
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .btn-primary-custom {
+      background: var(--gradient-primary);
+      border: none;
+      color: white;
+      padding: 16px 32px;
+      font-weight: 600;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.2);
+    }
+
+    .btn-primary-custom:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(30, 64, 175, 0.3);
+    }
+
+    .btn-primary-custom:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-outline-primary {
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: white;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-outline-primary:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.2);
+    }
+
+    .success-message {
+      background: linear-gradient(135deg, rgba(22, 163, 74, 0.1) 0%, rgba(22, 163, 74, 0.05) 100%);
+      border-left: 4px solid var(--success);
+      padding: 25px;
+      border-radius: var(--border-radius);
+      margin-top: 30px;
+      display: none;
+      color: #16a34a;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .error-message {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.1) 0%, rgba(220, 38, 38, 0.05) 100%);
+      border-left: 4px solid var(--danger);
+      padding: 25px;
+      border-radius: var(--border-radius);
+      margin-top: 30px;
+      display: none;
+      color: #dc2626;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .form-section {
+      margin-bottom: 45px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid var(--gray-200);
+      position: relative;
+    }
+
+    .form-section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .form-section h4 {
+      color: var(--primary-dark);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      margin-bottom: 25px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--primary-light);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .form-section h4::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Welcome Message */
+    .welcome-message {
+      background: linear-gradient(135deg, rgba(30, 64, 175, 0.05) 0%, rgba(30, 64, 175, 0.02) 100%);
+      padding: 20px 25px;
+      border-radius: var(--border-radius);
+      margin-bottom: 30px;
+      color: var(--gray);
+      border-left: 4px solid var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    /* Loading Spinner */
+    .spinner-border {
+      width: 1.5rem;
+      height: 1.5rem;
+      border-width: 0.15em;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: var(--gray);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .dashboard-container {
+        flex-direction: column-reverse;
+        height: auto;
+      }
+
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-top: 1px solid var(--gray-200);
+        padding: 15px 0;
+      }
+
+      .main-content {
+        height: auto;
+      }
+
+      .content-wrapper {
+        padding: 20px;
+      }
+
+      .header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+      }
+
+      .header-left {
+        width: 100%;
+      }
+
+      .content-header h1 {
+        font-size: 1.5rem;
+      }
+
+      .content-area {
+        padding: 25px;
+      }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--gray-100);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--gray-400);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--gray);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-left">
+    <div>
+      <div class="school-logo">
+        <img src="https://sgmss.sc.ke/wp-content/uploads/elementor/thumbs/PNG-Logo-qchy02pckq3s0vk60xdmatrc6m4wqee1pn7vw5dkw0.png" 
+             alt="St. George School Sikri" class="logo-image">
+        <div>
+          St. George School Sikri
+          <div class="school-tagline">Excellence in Education</div>
+        </div>
+      </div>
+    </div>
+    <div class="header-divider"></div>
+    <div class="teacher-welcome">
+      <img id="teacherAvatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%231e40af'/%3E%3Ctext x='50' y='60' font-size='40' fill='white' text-anchor='middle' font-weight='bold'%3ET%3C/text%3E%3C/svg%3E" alt="Profile" class="teacher-avatar">
+      <div class="teacher-details">
+        <h3 id="teacherName">Loading...</h3>
+        <p id="teacherEmail">teacher@school.edu</p>
+      </div>
+    </div>
+  </div>
+  <div class="header-right">
+    <button id="logoutBtn" class="logout-btn">
+      <i class="fas fa-sign-out-alt"></i>Logout
+    </button>
+  </div>
+</div>
+
+<div class="dashboard-container">
+  <!-- Sidebar Navigation -->
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <label class="sidebar-label">Main Menu</label>
+      <ul class="nav-list">
+        <li class="nav-item"><a href="home.html" class="nav-link">
+          <i class="fas fa-home"></i>Dashboard</a></li>
+        <li class="nav-item"><a href="students.html" class="nav-link">
+          <i class="fas fa-users"></i>Students</a></li>
+        <li class="nav-item"><a href="admission.html" class="nav-link active">
+          <i class="fas fa-user-plus"></i>Admission</a></li>
+        <li class="nav-item"><a href="upload-marks.html" class="nav-link">
+          <i class="fas fa-upload"></i>Upload Marks</a></li>
+        <li class="nav-item"><a href="set-exams.html" class="nav-link">
+          <i class="fas fa-edit"></i>Set Exams</a></li>
+        <li class="nav-item"><a href="lesson-plan.html" class="nav-link">
+          <i class="fas fa-book"></i>Lesson Plans</a></li>
+        <li class="nav-item"><a href="results.html" class="nav-link">
+          <i class="fas fa-chart-line"></i>Results</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <label class="sidebar-label">Account</label>
+      <ul class="nav-list">
+        <li class="nav-item"><a href="profile.html" class="nav-link">
+          <i class="fas fa-user-circle"></i>Profile</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-footer">
+      <button class="logout-sidebar-btn" id="sidebarLogout">
+        <i class="fas fa-sign-out-alt"></i>Logout
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="content-wrapper">
+      <div class="breadcrumb-area">
+        <span><i class="fas fa-home"></i> Home</span>
+        <span><i class="fas fa-chevron-right"></i></span>
+        <span class="active"><i class="fas fa-user-plus"></i> Admission</span>
+      </div>
+      
+      <div class="content-header">
+        <h1><i class="fas fa-user-graduate"></i> New Student Admission</h1>
+        <div id="permissionBadge" class="permission-badge" style="display: none;"></div>
+      </div>
+      
+      <!-- Welcome Message -->
+      <div class="welcome-message" id="welcomeMessage">
+        <p><i class="fas fa-info-circle"></i> Welcome to St. George School Sikri. Please fill in the required information to complete the student admission process.</p>
+      </div>
+
+      <!-- Permission Alert -->
+      <div id="permissionAlert" class="permission-banner">
+        <h3><i class="fas fa-exclamation-triangle"></i> Permission Required</h3>
+        <p>You are not able to admit students. This feature requires specific administrative permissions.</p>
+        <p>Please contact the school administrator if you need access to this feature.</p>
+      </div>
+
+      <!-- Admission Form -->
+      <div class="content-area" id="contentArea">
+        <form id="admissionForm">
+          <!-- Student Information -->
+          <div class="form-section">
+            <h4><i class="fas fa-user"></i> Student Information</h4>
+            <div class="row g-4">
+              <div class="col-md-4">
+                <label class="form-label">First Name *</label>
+                <input type="text" id="firstName" class="form-control" required placeholder="Enter first name">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Surname *</label>
+                <input type="text" id="surname" class="form-control" required placeholder="Enter surname">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Other Names</label>
+                <input type="text" id="otherNames" class="form-control" placeholder="Enter other names">
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">Date of Birth *</label>
+                <input type="date" id="dob" class="form-control" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Gender *</label>
+                <select id="gender" class="form-select" required>
+                  <option value="">Select Gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Nationality *</label>
+                <input type="text" id="nationality" class="form-control" required value="Kenyan">
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">Permanent Address *</label>
+                <textarea id="address" class="form-control" rows="2" required placeholder="Enter complete address"></textarea>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Passport Photo *</label>
+                <img id="studentPhotoPreview" class="profile-picture-preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect fill='%23e5e7eb' width='200' height='200'/%3E%3Ctext x='50%25' y='50%25' font-size='60' fill='%23999' text-anchor='middle' dominant-baseline='middle'%3E📷%3C/text%3E%3C/svg%3E" alt="Preview">
+                <input type="file" id="studentPhoto" accept="image/*" required style="display: none;">
+                <button type="button" class="btn btn-outline-primary" onclick="document.getElementById('studentPhoto').click()">
+                  <i class="fas fa-camera"></i> Upload Photo
+                </button>
+                <input type="hidden" id="studentPhotoUrl">
+                <div class="mt-2 text-muted" style="font-size: 0.85rem;">
+                  <i class="fas fa-info-circle"></i> Max size: 5MB | Formats: JPG, PNG, GIF
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Parent/Guardian Information -->
+          <div class="form-section">
+            <h4><i class="fas fa-users"></i> Parent/Guardian Information</h4>
+            <div class="row g-4">
+              <div class="col-md-6">
+                <label class="form-label">Full Name *</label>
+                <input type="text" id="parentName" class="form-control" required placeholder="Enter parent/guardian name">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Relationship *</label>
+                <select id="relationship" class="form-select" required>
+                  <option value="">Select Relationship</option>
+                  <option value="Father">Father</option>
+                  <option value="Mother">Mother</option>
+                  <option value="Guardian">Guardian</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email Address</label>
+                <input type="email" id="parentEmail" class="form-control" placeholder="parent@example.com">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Phone Number *</label>
+                <input type="tel" id="parentPhone" class="form-control" required placeholder="+2547XXXXXXXX">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">ID Number *</label>
+                <input type="text" id="parentId" class="form-control" required placeholder="Enter national ID number">
+              </div>
+            </div>
+          </div>
+
+          <!-- Fee & Academic Information -->
+          <div class="form-section">
+            <h4><i class="fas fa-graduation-cap"></i> Academic & Fee Information</h4>
+            <div class="row g-4">
+              <div class="col-md-6">
+                <label class="form-label">Grade Level *</label>
+                <select id="grade" class="form-select" required>
+                  <option value="">Select Grade</option>
+                  <option value="10">Grade 10</option>
+                  <option value="11">Grade 11</option>
+                  <option value="12">Grade 12</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Stream *</label>
+                <select id="stream" class="form-select" required>
+                  <option value="">Select Stream</option>
+                  <option value="champions">Champions</option>
+                  <option value="victors">Victors</option>
+                </select>
+              </div>
+              
+              <div class="col-md-6">
+                <label class="form-label">Expected Fee Amount (KSh) *</label>
+                <div class="input-group">
+                  <span class="input-group-text">KSh</span>
+                  <input type="number" id="feeAmount" class="form-control" required min="0" step="100" placeholder="Enter amount">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Sponsor *</label>
+                <select id="sponsor" class="form-select" required>
+                  <option value="">Select Sponsor</option>
+                  <option value="Self">Self Sponsored</option>
+                  <option value="School">Sponsored by School</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="col-md-6" id="otherSponsorDiv" style="display:none;">
+                <label class="form-label">Specify Sponsor</label>
+                <input type="text" id="otherSponsor" class="form-control" placeholder="Enter sponsor details">
+              </div>
+            </div>
+          </div>
+
+          <!-- Messages -->
+          <div id="successMessage" class="success-message">
+            <h4><i class="fas fa-check-circle"></i> Success!</h4>
+            <p>Student admitted successfully.</p>
+            <div class="mt-3">
+              <p><strong><i class="fas fa-id-card"></i> Admission Number:</strong> <span id="generatedAdmNo" class="badge bg-success">-</span></p>
+              <p><strong><i class="fas fa-key"></i> Password:</strong> <code id="generatedPassword" style="font-size: 1.1rem;">-</code></p>
+            </div>
+            <div class="mt-3 text-muted">
+              <small><i class="fas fa-exclamation-triangle"></i> Please note down these credentials. They will be required for student login.</small>
+            </div>
+          </div>
+
+          <div id="errorMessage" class="error-message">
+            <h4><i class="fas fa-exclamation-circle"></i> Error</h4>
+            <p id="errorText"></p>
+          </div>
+
+          <!-- Submit -->
+          <div class="mt-5 pt-4 border-top text-end">
+            <button type="submit" id="submitBtn" class="btn btn-primary-custom">
+              <i class="fas fa-paper-plane"></i> Submit Admission
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import { 
+    getAuth, 
+    onAuthStateChanged,
+    signOut 
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+  
+  import { 
+    getDatabase, 
+    ref, 
+    get,
+    set
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCdMwsWwRII2iu6agbYB5LzzdW3Mg5lzt4",
+    authDomain: "st-george-school-sikri.firebaseapp.com",
+    databaseURL: "https://st-george-school-sikri-default-rtdb.firebaseio.com",
+    projectId: "st-george-school-sikri",
+    storageBucket: "st-george-school-sikri.firebasestorage.app",
+    messagingSenderId: "910298300580",
+    appId: "1:910298300580:web:3c30daadc583e8916da631",
+    measurementId: "G-2WKGQTLFS3"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getDatabase(app);
+
+  const IMGBB_API_KEY = 'cadf18f0796ebaedaa486eff1586bdc4';
+
+  // Elements
+  const form = document.getElementById('admissionForm');
+  const photoInput = document.getElementById('studentPhoto');
+  const photoPreview = document.getElementById('studentPhotoPreview');
+  const photoUrlInput = document.getElementById('studentPhotoUrl');
+  const successMsg = document.getElementById('successMessage');
+  const errorMsg = document.getElementById('errorMessage');
+  const errorText = document.getElementById('errorText');
+  const submitBtn = document.getElementById('submitBtn');
+  const permissionAlert = document.getElementById('permissionAlert');
+  const contentArea = document.getElementById('contentArea');
+  const permissionBadge = document.getElementById('permissionBadge');
+  const welcomeMessage = document.getElementById('welcomeMessage');
+
+  let canAdmitStudents = false;
+  let currentUserEmail = '';
+  let currentUserRole = '';
+
+  // Check user permissions
+  async function checkAdmissionPermission(userId) {
+    try {
+      currentUserEmail = auth.currentUser?.email;
+      
+      // Super admin always has permission
+      if (currentUserEmail === 'nyabugafinley@gmail.com') {
+        return true;
+      }
+      
+      const teacherRef = ref(db, `teachers/${userId}`);
+      const snapshot = await get(teacherRef);
+      
+      if (snapshot.exists()) {
+        const data = snapshot.val();
+        currentUserRole = data.role || 'teacher';
+        
+        // Admin role always has permission
+        if (currentUserRole === 'admin') {
+          return true;
+        }
+        
+        // Check specific permission
+        return data.canAdmitStudents === 'yes';
+      }
+      
+      return false;
+    } catch (error) {
+      console.error('Error checking permissions:', error);
+      return false;
+    }
+  }
+
+  // Update UI based on permissions
+  function updateUIBasedOnPermissions(canAdmit) {
+    if (canAdmit) {
+      // User can admit students
+      permissionAlert.style.display = 'none';
+      contentArea.style.display = 'block';
+      welcomeMessage.style.display = 'block';
+      permissionBadge.innerHTML = '<i class="fas fa-check-circle"></i> Admission Permitted';
+      permissionBadge.className = 'permission-badge permission-granted';
+      permissionBadge.style.display = 'inline-flex';
+      
+      // Enable form
+      form.querySelectorAll('input, select, textarea, button').forEach(element => {
+        element.disabled = false;
+      });
+      submitBtn.disabled = false;
+      
+    } else {
+      // User cannot admit students
+      permissionAlert.style.display = 'block';
+      contentArea.style.display = 'none';
+      welcomeMessage.style.display = 'none';
+      permissionBadge.innerHTML = '<i class="fas fa-exclamation-circle"></i> Admission Restricted';
+      permissionBadge.className = 'permission-badge permission-denied';
+      permissionBadge.style.display = 'inline-flex';
+    }
+  }
+
+  // Load user data and check permissions
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      window.location.href = 'index.html';
+      return;
+    }
+
+    try {
+      const teacherRef = ref(db, `teachers/${user.uid}`);
+      const snap = await get(teacherRef);
+      
+      if (snap.exists()) {
+        const data = snap.val();
+        document.getElementById('teacherName').textContent = data.fullName || "Teacher";
+        document.getElementById('teacherEmail').textContent = data.email || user.email;
+        if (data.profilePicture) {
+          document.getElementById('teacherAvatar').src = data.profilePicture;
+        }
+        
+        // Check admission permission
+        canAdmitStudents = await checkAdmissionPermission(user.uid);
+        updateUIBasedOnPermissions(canAdmitStudents);
+      } else {
+        // User not in teachers database
+        document.getElementById('teacherName').textContent = "Teacher";
+        document.getElementById('teacherEmail').textContent = user.email || "—";
+        
+        // Super admin check
+        canAdmitStudents = currentUserEmail === 'nyabugafinley@gmail.com';
+        updateUIBasedOnPermissions(canAdmitStudents);
+      }
+    } catch (error) {
+      console.error('Error loading user data:', error);
+      document.getElementById('teacherName').textContent = "Teacher";
+      document.getElementById('teacherEmail').textContent = user.email || "—";
+      
+      // Default to no permission on error
+      updateUIBasedOnPermissions(false);
+    }
+  });
+
+  // Logout
+  const handleLogout = () => signOut(auth);
+  document.getElementById('logoutBtn').onclick = handleLogout;
+  document.getElementById('sidebarLogout').onclick = handleLogout;
+
+  // Photo preview & upload
+  photoInput.addEventListener('change', async (e) => {
+    if (!canAdmitStudents) return;
+    
+    const file = e.target.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      alert('Please select an image file');
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      alert('Image must be less than 5MB');
+      return;
+    }
+
+    // Show preview immediately
+    const reader = new FileReader();
+    reader.onload = () => photoPreview.src = reader.result;
+    reader.readAsDataURL(file);
+
+    // Show loading state
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading Photo...';
+    submitBtn.disabled = true;
+
+    try {
+      const formData = new FormData();
+      formData.append('image', file);
+      formData.append('key', IMGBB_API_KEY);
+
+      const res = await fetch('https://api.imgbb.com/1/upload', { method: 'POST', body: formData });
+      const data = await res.json();
+
+      if (data.success) {
+        photoUrlInput.value = data.data.url;
+        // Show success indicator
+        photoPreview.style.borderColor = 'var(--success)';
+      } else {
+        throw new Error(data.error?.message || 'Upload failed');
+      }
+    } catch (err) {
+      alert('Photo upload failed: ' + err.message);
+      photoUrlInput.value = '';
+      photoPreview.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect fill='%23e5e7eb' width='200' height='200'/%3E%3Ctext x='50%25' y='50%25' font-size='60' fill='%23999' text-anchor='middle' dominant-baseline='middle'%3E📷%3C/text%3E%3C/svg%3E";
+      photoPreview.style.borderColor = 'var(--danger)';
+    } finally {
+      submitBtn.innerHTML = originalText;
+      submitBtn.disabled = false;
+    }
+  });
+
+  // Show/hide other sponsor field
+  document.getElementById('sponsor').addEventListener('change', (e) => {
+    document.getElementById('otherSponsorDiv').style.display = e.target.value === 'Other' ? 'block' : 'none';
+  });
+
+  // Generate secure password
+  function generatePassword() {
+    const uppercase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const lowercase = "abcdefghijklmnopqrstuvwxyz";
+    const numbers = "0123456789";
+    const symbols = "@#$&!";
+    
+    let password = "StG@";
+    password += uppercase[Math.floor(Math.random() * uppercase.length)];
+    password += lowercase[Math.floor(Math.random() * lowercase.length)];
+    password += numbers[Math.floor(Math.random() * numbers.length)];
+    password += symbols[Math.floor(Math.random() * symbols.length)];
+    
+    // Add 4 more random characters
+    const allChars = uppercase + lowercase + numbers + symbols;
+    for (let i = 0; i < 4; i++) {
+      password += allChars[Math.floor(Math.random() * allChars.length)];
+    }
+    
+    // Shuffle the password
+    return password.split('').sort(() => Math.random() - 0.5).join('');
+  }
+
+  // Generate unique admission number (ADM-YYYY-###)
+  async function generateAdmissionNumber(grade) {
+    const year = new Date().getFullYear();
+    const prefix = `ADM-${year}-`;
+
+    // Count existing students in ALL grades to ensure school-wide unique number
+    const studentsRef = ref(db, 'students');
+    const snapshot = await get(studentsRef);
+
+    let highest = 0;
+    if (snapshot.exists()) {
+      snapshot.forEach(gradeSnap => {
+        gradeSnap.forEach(streamSnap => {
+          streamSnap.forEach(studentSnap => {
+            const adm = studentSnap.child('admissionNumber').val();
+            if (adm && adm.startsWith(prefix)) {
+              const num = parseInt(adm.replace(prefix, ''));
+              if (num > highest) highest = num;
+            }
+          });
+        });
+      });
+    }
+
+    const nextNum = (highest + 1).toString().padStart(3, '0');
+    return `${prefix}${nextNum}`;
+  }
+
+  // Form submission
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    // Check permission before submission
+    if (!canAdmitStudents) {
+      errorText.textContent = 'You do not have permission to admit students.';
+      errorMsg.style.display = 'block';
+      successMsg.style.display = 'none';
+      return;
+    }
+
+    // Save original button state
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+    submitBtn.disabled = true;
+    successMsg.style.display = 'none';
+    errorMsg.style.display = 'none';
+
+    try {
+      // Get form values
+      const firstName = document.getElementById('firstName').value.trim();
+      const surname = document.getElementById('surname').value.trim();
+      const otherNames = document.getElementById('otherNames').value.trim();
+      const dob = document.getElementById('dob').value;
+      const gender = document.getElementById('gender').value;
+      const nationality = document.getElementById('nationality').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const photoUrl = photoUrlInput.value;
+
+      const parentName = document.getElementById('parentName').value.trim();
+      const relationship = document.getElementById('relationship').value;
+      const parentEmail = document.getElementById('parentEmail').value.trim();
+      const parentPhone = document.getElementById('parentPhone').value.trim();
+      const parentId = document.getElementById('parentId').value.trim();
+
+      const feeAmount = document.getElementById('feeAmount').value;
+      const sponsor = document.getElementById('sponsor').value;
+      const otherSponsor = sponsor === 'Other' ? document.getElementById('otherSponsor').value.trim() : '';
+
+      const grade = document.getElementById('grade').value;
+      const stream = document.getElementById('stream').value;
+
+      // Validation
+      if (!firstName || !surname || !dob || !gender || !nationality || !address || !photoUrl ||
+          !parentName || !relationship || !parentPhone || !parentId ||
+          !feeAmount || !sponsor || !grade || !stream) {
+        throw new Error('Please fill all required fields (*)');
+      }
+
+      // Validate phone number format
+      const phoneRegex = /^\+?254[17]\d{8}$|^0[17]\d{8}$/;
+      if (!phoneRegex.test(parentPhone.replace(/\s/g, ''))) {
+        throw new Error('Please enter a valid Kenyan phone number (e.g., +2547XXXXXXXX or 07XXXXXXXX)');
+      }
+
+      // Validate ID number
+      if (parentId.length < 5 || parentId.length > 20) {
+        throw new Error('Please enter a valid ID number');
+      }
+
+      // Generate admission number & password
+      const admissionNumber = await generateAdmissionNumber(grade);
+      const password = generatePassword();
+
+      // Get current user info for logging
+      const currentUser = auth.currentUser;
+      let teacherName = 'System';
+      if (currentUser) {
+        const teacherRef = ref(db, `teachers/${currentUser.uid}`);
+        const teacherSnap = await get(teacherRef);
+        if (teacherSnap.exists()) {
+          teacherName = teacherSnap.val().fullName || 'Unknown Teacher';
+        }
+      }
+
+      // Prepare student data
+      const studentData = {
+        fullName: `${firstName} ${otherNames ? otherNames + ' ' : ''}${surname}`,
+        firstName,
+        surname,
+        otherNames: otherNames || null,
+        dateOfBirth: dob,
+        gender,
+        nationality,
+        address,
+        photoUrl,
+        parentName,
+        relationship,
+        parentEmail: parentEmail || null,
+        parentPhone,
+        parentId,
+        feeAmount: parseFloat(feeAmount),
+        sponsor,
+        otherSponsor: otherSponsor || null,
+        grade,
+        stream,
+        admissionNumber,
+        password,
+        admissionDate: new Date().toISOString(),
+        status: 'active',
+        createdBy: teacherName,
+        createdById: currentUser?.uid || 'system',
+        createdAt: new Date().toISOString()
+      };
+
+      // Save to database
+      const path = `students/grade${grade}/${stream}/${admissionNumber}`;
+      await set(ref(db, path), studentData);
+
+      // Show success message
+      document.getElementById('generatedAdmNo').textContent = admissionNumber;
+      document.getElementById('generatedPassword').textContent = password;
+      successMsg.style.display = 'block';
+
+      // Scroll to success message
+      successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      // Reset form after 3 seconds
+      setTimeout(() => {
+        form.reset();
+        photoPreview.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect fill='%23e5e7eb' width='200' height='200'/%3E%3Ctext x='50%25' y='50%25' font-size='60' fill='%23999' text-anchor='middle' dominant-baseline='middle'%3E📷%3C/text%3E%3C/svg%3E";
+        photoUrlInput.value = '';
+        photoPreview.style.borderColor = 'var(--primary-light)';
+        document.getElementById('otherSponsorDiv').style.display = 'none';
+      }, 3000);
+
+    } catch (error) {
+      errorText.textContent = error.message || 'Failed to admit student. Please try again.';
+      errorMsg.style.display = 'block';
+      console.error(error);
+    } finally {
+      submitBtn.innerHTML = originalText;
+      submitBtn.disabled = !canAdmitStudents;
+    }
+  });
+</script>
+
+</body>
+</html>

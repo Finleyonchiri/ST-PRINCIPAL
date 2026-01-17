@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Teacher Dashboard - St. George School Sikri</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #1e40af;
+      --primary-dark: #1e3a8a;
+      --primary-light: #dbeafe;
+      --secondary: #0891b2;
+      --success: #16a34a;
+      --warning: #ea580c;
+      --danger: #dc2626;
+      --light: #f8fafc;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-400: #9ca3af;
+      --gray: #64748b;
+      --dark: #1f2937;
+      --darker: #0f172a;
+      --border-radius: 12px;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: linear-gradient(135deg, #f0f4f8 0%, #e9ecef 100%);
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 20px 30px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 4px solid var(--secondary);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .school-logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-img {
+      height: 28px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .school-tagline {
+      font-size: 0.85rem;
+      opacity: 0.9;
+      font-style: italic;
+    }
+
+    .header-divider {
+      width: 2px;
+      height: 40px;
+      background: rgba(255,255,255,0.3);
+    }
+
+    .teacher-welcome {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .teacher-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255,255,255,0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .teacher-avatar:hover {
+      transform: scale(1.05);
+    }
+
+    .teacher-details h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .teacher-details p {
+      margin: 0;
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logout-btn {
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logout-btn:hover {
+      background: rgba(255,255,255,0.3);
+      border-color: rgba(255,255,255,0.5);
+      transform: translateY(-2px);
+    }
+
+    /* Main Container */
+    .dashboard-container {
+      display: flex;
+      height: calc(100vh - 80px);
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      background: white;
+      border-right: 1px solid var(--gray-200);
+      padding: 30px 0;
+      overflow-y: auto;
+      box-shadow: inset -2px 0 10px rgba(0,0,0,0.03);
+    }
+
+    .sidebar-section {
+      padding: 15px 20px;
+    }
+
+    .sidebar-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gray-400);
+      padding: 0 16px 12px;
+      display: block;
+    }
+
+    .nav-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .nav-item {
+      margin: 0;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      padding: 12px 20px;
+      color: var(--gray);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      border-left: 4px solid transparent;
+      position: relative;
+    }
+
+    .nav-link svg {
+      width: 22px;
+      height: 22px;
+      margin-right: 12px;
+      flex-shrink: 0;
+      stroke-width: 2;
+    }
+
+    .nav-link:hover {
+      background: var(--gray-50);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      padding-left: 16px;
+    }
+
+    .nav-link.active {
+      background: linear-gradient(90deg, rgba(30, 64, 175, 0.1) 0%, transparent 100%);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 600;
+      padding-left: 16px;
+    }
+
+    .sidebar-footer {
+      padding: 20px;
+      border-top: 1px solid var(--gray-200);
+      margin-top: 30px;
+    }
+
+    .logout-sidebar-btn {
+      width: 100%;
+      padding: 12px 16px;
+      background: #fee2e2;
+      color: var(--danger);
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+
+    .logout-sidebar-btn:hover {
+      background: #fecaca;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.15);
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .content-wrapper {
+      flex: 1;
+      overflow-y: auto;
+      padding: 30px;
+    }
+
+    .breadcrumb-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 25px;
+      font-size: 0.9rem;
+    }
+
+    .breadcrumb-area span {
+      color: var(--gray-400);
+    }
+
+    .breadcrumb-area .active {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .content-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .content-header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--darker);
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+    }
+
+    .content-area {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 35px;
+      box-shadow: var(--shadow);
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .content-area h2 {
+      color: var(--primary-dark);
+      margin-bottom: 20px;
+      font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.6rem;
+    }
+
+    .content-area p {
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 25px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--primary);
+      transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .stat-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 15px;
+      background: rgba(30, 64, 175, 0.1);
+      color: var(--primary);
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--darker);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .stat-label {
+      color: var(--gray);
+      font-size: 0.9rem;
+      margin-top: 5px;
+    }
+
+    /* Action Buttons Grid */
+    .action-buttons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .action-card {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+      border: 2px solid var(--gray-200);
+      transition: all 0.3s ease;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .action-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary);
+    }
+
+    .action-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 30px;
+      color: white;
+    }
+
+    .action-card:nth-child(1) .action-icon {
+      background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+    }
+
+    .action-card:nth-child(2) .action-icon {
+      background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+    }
+
+    .action-card:nth-child(3) .action-icon {
+      background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+    }
+
+    .action-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--darker);
+      margin-bottom: 10px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .action-description {
+      color: var(--gray);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .action-button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .action-button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      color: white;
+      text-decoration: none;
+    }
+
+    /* Loading Spinner */
+    .spinner-border {
+      width: 1rem;
+      height: 1rem;
+      border-width: 0.15em;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--gray-100);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--gray-400);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--gray);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .dashboard-container {
+        flex-direction: column-reverse;
+        height: auto;
+      }
+
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-top: 1px solid var(--gray-200);
+        padding: 15px 0;
+      }
+
+      .main-content {
+        height: auto;
+      }
+
+      .content-wrapper {
+        padding: 20px;
+      }
+
+      .header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+      }
+
+      .header-left {
+        width: 100%;
+      }
+
+      .content-header h1 {
+        font-size: 1.5rem;
+      }
+
+      .stats-grid,
+      .action-buttons-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-left">
+    <div>
+      <div class="school-logo">
+        <img src="https://sgmss.sc.ke/wp-content/uploads/elementor/thumbs/PNG-Logo-qchy02pckq3s0vk60xdmatrc6m4wqee1pn7vw5dkw0.png" 
+             alt="St. George School" class="logo-img">
+        St. George School Sikri
+      </div>
+      <div class="school-tagline">Excellence in Education</div>
+    </div>
+    <div class="header-divider"></div>
+    <div class="teacher-welcome">
+      <img id="teacherAvatar" src="https://i.ibb.co/cadf18f0796ebaedaa486eff1586bdc4/teacher-profile-placeholder.jpg" 
+           alt="Profile" class="teacher-avatar">
+      <div class="teacher-details">
+        <h3 id="teacherName">Loading...</h3>
+        <p id="teacherEmail">teacher@school.edu</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <button id="logoutBtn" class="logout-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+        <polyline points="16 17 21 12 16 7"></polyline>
+        <line x1="21" y1="12" x2="9" y2="12"></line>
+      </svg>
+      Logout
+    </button>
+  </div>
+</div>
+
+<!-- Main Dashboard -->
+<div class="dashboard-container">
+
+  <!-- Sidebar Navigation -->
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <label class="sidebar-label">Main Menu</label>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="#" class="nav-link active" data-page="dashboard">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            Dashboard
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link" data-page="students">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            Students
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link" data-page="admission">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+            Admission
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link" data-page="upload-marks">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            Upload Marks
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link" data-page="set-exams">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            Set Exams
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link" data-page="lesson-plan">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            Lesson Plans
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link" data-page="results">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <polyline points="19 12 12 19 5 12"></polyline>
+            </svg>
+            Results
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <label class="sidebar-label">Management</label>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="#" class="nav-link" data-page="workers">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            Update Workers
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <label class="sidebar-label">Account</label>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="#" class="nav-link" data-page="profile">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            Profile
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-footer">
+      <button class="logout-sidebar-btn" id="sidebarLogout">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+        Logout
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <div class="main-content">
+    <div class="content-wrapper">
+      <div class="breadcrumb-area">
+        <span>Home</span>
+        <span>/</span>
+        <span class="active" id="currentPage">Dashboard</span>
+      </div>
+
+      <div class="content-header">
+        <h1 id="pageTitle">Dashboard</h1>
+      </div>
+
+      <div class="content-area" id="contentArea">
+        <h2 id="welcomeMessage">Welcome to Your Dashboard</h2>
+        <p id="dashboardDescription">Good morning! Here's an overview of your teaching activities. Use the sidebar menu or quick action buttons below to navigate.</p>
+        
+        <!-- Stats Section -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+              </svg>
+            </div>
+            <div class="stat-value" id="totalStudents">0</div>
+            <div class="stat-label">Total Students</div>
+          </div>
+          
+          <div class="stat-card" style="border-top-color: #0891b2;">
+            <div class="stat-icon" style="background: rgba(8, 145, 178, 0.1); color: #0891b2;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+            <div class="stat-value" id="myExams">0</div>
+            <div class="stat-label">My Exams</div>
+          </div>
+          
+          <div class="stat-card" style="border-top-color: #16a34a;">
+            <div class="stat-icon" style="background: rgba(22, 163, 74, 0.1); color: #16a34a;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v20M2 12h20"></path>
+              </svg>
+            </div>
+            <div class="stat-value" id="myClasses">0</div>
+            <div class="stat-label">My Classes</div>
+          </div>
+          
+          <div class="stat-card" style="border-top-color: #ea580c;">
+            <div class="stat-icon" style="background: rgba(234, 88, 12, 0.1); color: #ea580c;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </div>
+            <div class="stat-value" id="myLessonPlans">0</div>
+            <div class="stat-label">My Lesson Plans</div>
+          </div>
+        </div>
+
+        <!-- Quick Action Buttons -->
+        <div class="action-buttons-grid">
+          <div class="action-card" onclick="window.location.href='lesson-plan.html'">
+            <div class="action-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </div>
+            <h3 class="action-title">My Lessons</h3>
+            <p class="action-description">
+              View, create, and manage your lesson plans. Track your teaching schedule and materials.
+            </p>
+            <a href="lesson-plan.html" class="action-button">Go to My Lessons</a>
+          </div>
+
+          <div class="action-card" onclick="window.location.href='set-exams.html'">
+            <div class="action-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+            <h3 class="action-title">My Exams</h3>
+            <p class="action-description">
+              Create and manage exams, set questions, and track exam schedules for your classes.
+            </p>
+            <a href="set-exams.html" class="action-button">Go to My Exams</a>
+          </div>
+
+          <div class="action-card" onclick="window.location.href='students.html'">
+            <div class="action-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v20M2 12h20"></path>
+                <circle cx="12" cy="12" r="4"></circle>
+              </svg>
+            </div>
+            <h3 class="action-title">My Classes</h3>
+            <p class="action-description">
+              View and manage your assigned classes, students, and class schedules.
+            </p>
+            <a href="students.html" class="action-button">Go to My Classes</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase & Bootstrap Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import { 
+    getAuth, 
+    onAuthStateChanged,
+    signOut 
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+  
+  import { 
+    getDatabase, 
+    ref, 
+    get 
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCdMwsWwRII2iu6agbYB5LzzdW3Mg5lzt4",
+    authDomain: "st-george-school-sikri.firebaseapp.com",
+    databaseURL: "https://st-george-school-sikri-default-rtdb.firebaseio.com",
+    projectId: "st-george-school-sikri",
+    storageBucket: "st-george-school-sikri.firebasestorage.app",
+    messagingSenderId: "910298300580",
+    appId: "1:910298300580:web:3c30daadc583e8916da631",
+    measurementId: "G-2WKGQTLFS3"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getDatabase(app);
+
+  const navLinks = document.querySelectorAll('.nav-link');
+  const teacherNameEl = document.getElementById('teacherName');
+  const teacherEmailEl = document.getElementById('teacherEmail');
+  const teacherAvatarEl = document.getElementById('teacherAvatar');
+  const welcomeMessageEl = document.getElementById('welcomeMessage');
+  const dashboardDescriptionEl = document.getElementById('dashboardDescription');
+  
+  // Stats elements
+  const totalStudentsEl = document.getElementById('totalStudents');
+  const myExamsEl = document.getElementById('myExams');
+  const myClassesEl = document.getElementById('myClasses');
+  const myLessonPlansEl = document.getElementById('myLessonPlans');
+
+  // Page routes mapping
+  const pageRoutes = {
+    dashboard: 'home.html',
+    students: 'students.html',
+    admission: 'admission.html',
+    'upload-marks': 'upload-marks.html',
+    'set-exams': 'set-exams.html',
+    'lesson-plan': 'lesson-plan.html',
+    profile: 'profile.html',
+    results: 'results.html',
+    workers: 'workers.html'
+  };
+
+  // Navigation handling - redirect to HTML files
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const page = link.dataset.page;
+      const targetFile = pageRoutes[page];
+      
+      if (targetFile) {
+        window.location.href = targetFile;
+      }
+    });
+  });
+
+  // Logout
+  const handleLogout = () => signOut(auth);
+  document.getElementById('logoutBtn').onclick = handleLogout;
+  document.getElementById('sidebarLogout').onclick = handleLogout;
+
+  // Count ALL students in the database
+  async function countTotalStudents() {
+    try {
+      const studentsRef = ref(db, 'students');
+      const snapshot = await get(studentsRef);
+      let total = 0;
+      
+      if (snapshot.exists()) {
+        const data = snapshot.val();
+        
+        // Count ALL students across all grades and streams
+        for (const grade in data) {
+          if (typeof data[grade] === 'object') {
+            for (const stream in data[grade]) {
+              if (typeof data[grade][stream] === 'object') {
+                total += Object.keys(data[grade][stream]).length;
+              }
+            }
+          }
+        }
+      }
+      
+      return total;
+    } catch (error) {
+      console.error("Error counting total students:", error);
+      return 0;
+    }
+  }
+
+  // Count exams created by this teacher
+  async function countMyExams(teacherId) {
+    try {
+      const examsRef = ref(db, 'exam');
+      const snapshot = await get(examsRef);
+      let total = 0;
+      
+      if (snapshot.exists()) {
+        const data = snapshot.val();
+        
+        // Count exams created by this teacher
+        for (const grade in data) {
+          if (typeof data[grade] === 'object') {
+            for (const examId in data[grade]) {
+              const exam = data[grade][examId];
+              // Check if exam was created by this teacher
+              if (exam.createdBy === teacherId) {
+                total++;
+              }
+            }
+          }
+        }
+      }
+      
+      return total;
+    } catch (error) {
+      console.error("Error counting my exams:", error);
+      return 0;
+    }
+  }
+
+  // Count lesson plans created by this teacher
+  async function countMyLessonPlans(teacherId) {
+    try {
+      const lessonPlansRef = ref(db, `lesson-plans/${teacherId}`);
+      const snapshot = await get(lessonPlansRef);
+      
+      if (snapshot.exists()) {
+        const data = snapshot.val();
+        return Object.keys(data).length;
+      }
+      
+      return 0;
+    } catch (error) {
+      console.error("Error counting my lesson plans:", error);
+      return 0;
+    }
+  }
+
+  // Count unique classes from this teacher's lesson plans
+  async function countMyClasses(teacherId) {
+    try {
+      const lessonPlansRef = ref(db, `lesson-plans/${teacherId}`);
+      const snapshot = await get(lessonPlansRef);
+      const uniqueClasses = new Set();
+      
+      if (snapshot.exists()) {
+        const data = snapshot.val();
+        
+        // Get unique grade/stream combinations from lesson plans
+        for (const planId in data) {
+          const plan = data[planId];
+          const classKey = `${plan.grade}-${plan.stream}`;
+          uniqueClasses.add(classKey);
+        }
+      }
+      
+      return uniqueClasses.size;
+    } catch (error) {
+      console.error("Error counting my classes:", error);
+      return 0;
+    }
+  }
+
+  // Update dashboard stats
+  async function updateDashboardStats(teacherId) {
+    try {
+      // Fetch all stats in parallel
+      const [totalStudents, myExams, myClasses, myLessonPlans] = await Promise.all([
+        countTotalStudents(),
+        countMyExams(teacherId),
+        countMyClasses(teacherId),
+        countMyLessonPlans(teacherId)
+      ]);
+
+      // Update DOM with counts
+      totalStudentsEl.textContent = totalStudents;
+      myExamsEl.textContent = myExams;
+      myClassesEl.textContent = myClasses;
+      myLessonPlansEl.textContent = myLessonPlans;
+      
+    } catch (error) {
+      console.error("Error updating dashboard stats:", error);
+      
+      // Fallback values
+      totalStudentsEl.textContent = "0";
+      myExamsEl.textContent = "0";
+      myClassesEl.textContent = "0";
+      myLessonPlansEl.textContent = "0";
+    }
+  }
+
+  // Load teacher data when authenticated
+  onAuthStateChanged(auth, async (user) => {
+    if (user) {
+      try {
+        const teacherRef = ref(db, `teachers/${user.uid}`);
+        const snapshot = await get(teacherRef);
+
+        if (snapshot.exists()) {
+          const data = snapshot.val();
+
+          const teacherName = data.fullName || "Teacher";
+          const teacherEmail = data.email || user.email;
+          
+          teacherNameEl.textContent = teacherName;
+          teacherEmailEl.textContent = teacherEmail;
+          
+          // Update welcome message with teacher's name
+          welcomeMessageEl.textContent = `Welcome, ${teacherName}!`;
+          dashboardDescriptionEl.textContent = `Good morning! Here's an overview of your teaching activities. Use the sidebar menu or quick action buttons below to navigate.`;
+
+          if (data.profilePicture) {
+            teacherAvatarEl.src = data.profilePicture;
+            teacherAvatarEl.onerror = () => {
+              teacherAvatarEl.src = "https://i.ibb.co/cadf18f0796ebaedaa486eff1586bdc4/teacher-profile-placeholder.jpg";
+            };
+          }
+
+          // Update dashboard stats
+          await updateDashboardStats(user.uid);
+          
+        } else {
+          // Fallback if no data in /teachers
+          teacherNameEl.textContent = user.displayName || "Teacher";
+          teacherEmailEl.textContent = user.email;
+          welcomeMessageEl.textContent = `Welcome, ${user.displayName || "Teacher"}!`;
+          
+          // Update dashboard stats
+          await updateDashboardStats(user.uid);
+        }
+      } catch (error) {
+        console.error("Error loading teacher data:", error);
+        teacherNameEl.textContent = "Teacher";
+        teacherEmailEl.textContent = user.email || "—";
+        welcomeMessageEl.textContent = "Welcome to Your Dashboard";
+        
+        // Update dashboard stats with fallback
+        await updateDashboardStats(user.uid);
+      }
+    } else {
+      window.location.href = 'index.html';
+    }
+  });
+</script>
+
+</body>
+</html>

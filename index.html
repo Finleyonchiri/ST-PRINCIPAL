@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>St. George School Sikri - Portal</title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-dark: #1e3a8a;
+      --primary-light: #dbeafe;
+      --light: #f8fafc;
+      --gray: #64748b;
+      --dark: #0f172a;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --border-radius: 12px;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #f8fafc;
+      color: var(--dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Caching disabled */
+
+    /* Main container */
+    .main-container {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 20px;
+    }
+
+    /* Card layout */
+    .portal-card {
+      width: 100%;
+      max-width: 1200px;
+      min-height: 680px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      display: flex;
+    }
+
+    /* Left panel - Branding and info */
+    .brand-panel {
+      flex: 0 0 40%;
+      background: linear-gradient(145deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 50px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-panel::before {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      top: -100px;
+      right: -100px;
+    }
+
+    .brand-panel::after {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.03);
+      bottom: -80px;
+      left: -80px;
+    }
+
+    .school-name {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .school-tagline {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .features-list {
+      margin-top: 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+
+    .feature-text h4 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .feature-text p {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    .copyright {
+      font-size: 0.85rem;
+      opacity: 0.7;
+      position: relative;
+      z-index: 2;
+      margin-top: auto;
+    }
+
+    /* Right panel - Forms */
+    .form-panel {
+      flex: 0 0 60%;
+      padding: 50px 60px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      max-height: 680px;
+    }
+
+    /* Tabs styling */
+    .form-tabs {
+      display: flex;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 30px;
+    }
+
+    .form-tab {
+      padding: 15px 25px;
+      font-weight: 500;
+      color: var(--gray);
+      cursor: pointer;
+      transition: all 0.2s;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -1px;
+    }
+
+    .form-tab.active {
+      color: var(--primary);
+      border-bottom: 3px solid var(--primary);
+      font-weight: 600;
+    }
+
+    /* Form containers */
+    .form-container {
+      display: block;
+    }
+
+    .form-container.hidden {
+      display: none;
+    }
+
+    .form-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+
+    .form-subtitle {
+      color: var(--gray);
+      margin-bottom: 35px;
+      font-size: 1rem;
+    }
+
+    /* Form styling */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      font-weight: 500;
+      color: #334155;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .form-control {
+      padding: 12px 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.15);
+    }
+
+    .btn-primary-custom {
+      background: var(--primary);
+      border: none;
+      padding: 14px 20px;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: all 0.2s;
+      width: 100%;
+    }
+
+    .btn-primary-custom:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(30, 64, 175, 0.2);
+    }
+
+    .btn-primary-custom:disabled {
+      background: #94a3b8;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* Error message */
+    .error-message {
+      color: var(--danger);
+      font-size: 0.9rem;
+      margin-top: 10px;
+      padding: 10px 15px;
+      background-color: rgba(220, 38, 38, 0.05);
+      border-radius: 6px;
+      border-left: 3px solid var(--danger);
+      display: none;
+    }
+
+    /* Success message */
+    .success-message {
+      color: var(--success);
+      font-size: 0.9rem;
+      margin-top: 10px;
+      padding: 10px 15px;
+      background-color: rgba(22, 163, 74, 0.05);
+      border-radius: 6px;
+      border-left: 3px solid var(--success);
+      display: none;
+    }
+
+    /* Toggle link */
+    .toggle-link {
+      text-align: center;
+      margin-top: 25px;
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+
+    .toggle-link a {
+      color: var(--primary);
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .toggle-link a:hover {
+      text-decoration: underline;
+    }
+
+    /* Profile picture preview */
+    .profile-picture-container {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .profile-picture-preview {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--primary-light);
+      margin: 0 auto 15px;
+      display: block;
+    }
+
+    .profile-picture-label {
+      cursor: pointer;
+      color: var(--primary);
+      font-weight: 500;
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    .profile-picture-label:hover {
+      text-decoration: underline;
+    }
+
+    /* Password visibility toggle */
+    .password-input-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-input-group .form-control {
+      padding-right: 45px;
+    }
+
+    .password-toggle-btn {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--gray);
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .password-toggle-btn:hover {
+      color: var(--primary);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 992px) {
+      .portal-card {
+        flex-direction: column;
+        max-width: 600px;
+      }
+      
+      .brand-panel, .form-panel {
+        flex: 0 0 auto;
+      }
+      
+      .form-panel {
+        padding: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="main-container">
+  <div class="portal-card">
+    
+    <!-- Left Panel - Branding & Info -->
+    <div class="brand-panel">
+      <div>
+        <div class="school-name">St. George School Sikri</div>
+        <div class="school-tagline">Excellence in Education Since 1995</div>
+        
+        <div class="features-list">
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </div>
+            <div class="feature-text">
+              <h4>Secure Access</h4>
+              <p>Your data is protected with enterprise-grade security</p>
+            </div>
+          </div>
+          
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <div class="feature-text">
+              <h4>Teacher Profiles</h4>
+              <p>Complete profiles with photo saved securely</p>
+            </div>
+          </div>
+          
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+              </svg>
+            </div>
+            <div class="feature-text">
+              <h4>Database Storage</h4>
+              <p>All teacher data saved in organized database</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="copyright">
+        &copy; 2023 St. George School Sikri. All rights reserved.
+      </div>
+    </div>
+    
+    <!-- Right Panel - Forms -->
+    <div class="form-panel">
+      <div class="form-tabs">
+        <div class="form-tab active" data-tab="login">Login</div>
+        <div class="form-tab" data-tab="register">Register</div>
+      </div>
+      
+      <!-- Login Form -->
+      <div class="form-container" id="login-form">
+        <h2 class="form-title">Welcome Back</h2>
+        <p class="form-subtitle">Sign in to access the school portal</p>
+        
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail" class="form-label">Email Address</label>
+            <input type="email" id="loginEmail" class="form-control" required placeholder="name@example.com" />
+          </div>
+          
+          <div class="form-group">
+            <label for="loginPassword" class="form-label">Password</label>
+            <div class="password-input-group">
+              <input type="password" id="loginPassword" class="form-control" required placeholder="••••••••" />
+              <button type="button" class="password-toggle-btn" data-target="loginPassword">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+          
+          <div class="error-message" id="loginError"></div>
+          <div class="success-message" id="loginSuccess"></div>
+          
+          <button type="submit" class="btn btn-primary-custom" id="loginBtn">Sign In</button>
+          
+          <div class="toggle-link" id="toggleToRegister">
+            Don't have an account? <a href="#" id="showRegister">Register here</a>
+          </div>
+        </form>
+      </div>
+      
+      <!-- Register Form -->
+      <div class="form-container hidden" id="register-form">
+        <h2 class="form-title">Create Account</h2>
+        <p class="form-subtitle">Staff / Teacher registration</p>
+        
+        <form id="registerForm">
+          <!-- Profile Picture Section -->
+          <div class="profile-picture-container">
+            <img id="profilePreview" src="https://i.ibb.co/cadf18f0796ebaedaa486eff1586bdc4/teacher-profile-placeholder.jpg" alt="Profile Preview" class="profile-picture-preview" style="cursor: pointer;">
+            <input type="file" id="profilePicture" class="form-control" accept="image/*" style="display: none;">
+            <input type="hidden" id="profilePictureUrl" value="">
+            <label for="profilePicture" class="profile-picture-label">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 5px;">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+              Click to upload profile picture
+            </label>
+            <small class="text-muted d-block" id="profilePictureStatus">No image selected</small>
+          </div>
+          
+          <div class="row">
+            <div class="col-md-12">
+              <div class="form-group">
+                <label for="fullName" class="form-label">Full Name *</label>
+                <input type="text" id="fullName" class="form-control" required placeholder="John Mwangi Omondi" />
+              </div>
+            </div>
+          </div>
+          
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="email" class="form-label">Email Address *</label>
+                <input type="email" id="email" class="form-control" required placeholder="john.omondi@stgeorgesikri.school" />
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="password" class="form-label">Password *</label>
+                <div class="password-input-group">
+                  <input type="password" id="password" class="form-control" required minlength="6" placeholder="At least 6 characters" />
+                  <button type="button" class="password-toggle-btn" data-target="password">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="idNumber" class="form-label">National ID Number *</label>
+                <input type="text" id="idNumber" class="form-control" required placeholder="12345678" />
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="tscNumber" class="form-label">TSC Number (if applicable)</label>
+                <input type="text" id="tscNumber" class="form-control" placeholder="T/1234/5678" />
+              </div>
+            </div>
+          </div>
+          
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="kraPin" class="form-label">KRA PIN</label>
+                <input type="text" id="kraPin" class="form-control" placeholder="A012345678Z" />
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="phone" class="form-label">Phone Number *</label>
+                <input type="tel" id="phone" class="form-control" required placeholder="+2547XXXXXXXX" />
+              </div>
+            </div>
+          </div>
+          
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="department" class="form-label">Department</label>
+                <select id="department" class="form-control">
+                  <option value="">Select Department</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Science">Science</option>
+                  <option value="Languages">Languages</option>
+                  <option value="Humanities">Humanities</option>
+                  <option value="Technical">Technical</option>
+                  <option value="Administration">Administration</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="designation" class="form-label">Designation</label>
+                <select id="designation" class="form-control">
+                  <option value="">Select Designation</option>
+                  <option value="Teacher">Teacher</option>
+                  <option value="Senior Teacher">Senior Teacher</option>
+                  <option value="Head of Department">Head of Department</option>
+                  <option value="Support Staff">Support Staff</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="address" class="form-label">Residential Address *</label>
+            <input type="text" id="address" class="form-control" required placeholder="P.O. Box 123, Siaya" />
+          </div>
+          
+          <div class="form-group">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="termsAgreement" required>
+              <label class="form-check-label" for="termsAgreement">
+                I agree to the <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">terms and conditions</a> *
+              </label>
+            </div>
+          </div>
+          
+          <div class="error-message" id="registerError"></div>
+          <div class="success-message" id="registerSuccess"></div>
+          
+          <button type="submit" class="btn btn-primary-custom" id="registerBtn">Create Teacher Account</button>
+          
+          <div class="toggle-link hidden" id="toggleToLogin">
+            Already have an account? <a href="#" id="showLogin">Sign in</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Terms and Conditions Modal -->
+<div class="modal fade" id="termsModal" tabindex="-1" aria-labelledby="termsModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="termsModalLabel">Terms and Conditions</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <h6>St. George School Sikri - Teacher Portal Agreement</h6>
+        <p>By registering for the teacher portal, you agree to:</p>
+        <ol>
+          <li>Provide accurate and complete information</li>
+          <li>Keep your login credentials secure</li>
+          <li>Use the portal only for school-related activities</li>
+          <li>Maintain student data confidentiality</li>
+          <li>Comply with school policies and regulations</li>
+        </ol>
+        <p>Your profile data including photo will be stored securely in our database and used for official school records.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS Bundle with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Firebase SDKs -->
+<script type="module">
+  // Session management disabled
+
+  // Your Firebase configuration (same as you provided)
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import { 
+    getAuth, 
+    signInWithEmailAndPassword, 
+    createUserWithEmailAndPassword,
+    onAuthStateChanged 
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+  import { 
+    getDatabase, 
+    ref, 
+    set,
+    push 
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCdMwsWwRII2iu6agbYB5LzzdW3Mg5lzt4",
+    authDomain: "st-george-school-sikri.firebaseapp.com",
+    databaseURL: "https://st-george-school-sikri-default-rtdb.firebaseio.com",
+    projectId: "st-george-school-sikri",
+    storageBucket: "st-george-school-sikri.firebasestorage.app",
+    messagingSenderId: "910298300580",
+    appId: "1:910298300580:web:3c30daadc583e8916da631",
+    measurementId: "G-2WKGQTLFS3"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getDatabase(app);
+
+  // UI Elements
+  const loginForm = document.getElementById('loginForm');
+  const registerForm = document.getElementById('registerForm');
+  const loginTab = document.querySelector('[data-tab="login"]');
+  const registerTab = document.querySelector('[data-tab="register"]');
+  const loginContainer = document.getElementById('login-form');
+  const registerContainer = document.getElementById('register-form');
+  const toggleToRegister = document.getElementById('toggleToRegister');
+  const toggleToLogin = document.getElementById('toggleToLogin');
+  const profilePreview = document.getElementById('profilePreview');
+  const profilePictureUrl = document.getElementById('profilePictureUrl');
+  const profilePictureInput = document.getElementById('profilePicture');
+  const profilePictureStatus = document.getElementById('profilePictureStatus');
+
+  // ImgBB API Key - Get your free key from https://imgbb.com/
+  const IMGBB_API_KEY = 'cadf18f0796ebaedaa486eff1586bdc4';  // Replace with your ImgBB API key
+
+  // Upload image to ImgBB
+  async function uploadToImgBB(file) {
+    if (!IMGBB_API_KEY || IMGBB_API_KEY === 'YOUR_IMGBB_API_KEY_HERE') {
+      throw new Error('ImgBB API key not configured. Please add your API key to the IMGBB_API_KEY variable.');
+    }
+
+    const formData = new FormData();
+    formData.append('image', file);
+    formData.append('key', IMGBB_API_KEY);
+
+    const response = await fetch('https://api.imgbb.com/1/upload', {
+      method: 'POST',
+      body: formData
+    });
+
+    if (!response.ok) {
+      throw new Error('Image upload failed');
+    }
+
+    const data = await response.json();
+    if (data.success) {
+      return data.data.url;
+    } else {
+      throw new Error(data.error?.message || 'Upload failed');
+    }
+  }
+
+  // Handle profile picture selection
+  profilePictureInput.addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    // Validate file type
+    if (!file.type.startsWith('image/')) {
+      profilePictureStatus.textContent = '❌ Please select a valid image file';
+      profilePictureStatus.style.color = '#dc2626';
+      return;
+    }
+
+    // Validate file size (max 5MB)
+    if (file.size > 5 * 1024 * 1024) {
+      profilePictureStatus.textContent = '❌ Image size must be less than 5MB';
+      profilePictureStatus.style.color = '#dc2626';
+      return;
+    }
+
+    // Show loading state
+    profilePictureStatus.textContent = '⏳ Uploading image...';
+    profilePictureStatus.style.color = '#64748b';
+
+    try {
+      // Upload to ImgBB
+      const uploadedUrl = await uploadToImgBB(file);
+      
+      // Update preview and hidden input
+      profilePreview.src = uploadedUrl;
+      profilePictureUrl.value = uploadedUrl;
+      
+      profilePictureStatus.textContent = '✅ Image uploaded successfully';
+      profilePictureStatus.style.color = '#16a34a';
+    } catch (error) {
+      console.error('Upload error:', error);
+      profilePictureStatus.textContent = '❌ ' + error.message;
+      profilePictureStatus.style.color = '#dc2626';
+      profilePictureUrl.value = '';
+    }
+  });
+
+  // Make profile preview clickable to open file dialog
+  profilePreview.addEventListener('click', () => {
+    profilePictureInput.click();
+  });
+
+  // Password visibility toggle
+  document.querySelectorAll('.password-toggle-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const targetId = btn.getAttribute('data-target');
+      const input = document.getElementById(targetId);
+      const isPassword = input.type === 'password';
+      input.type = isPassword ? 'text' : 'password';
+      
+      // Update icon visibility
+      const svg = btn.querySelector('svg');
+      if (isPassword) {
+        // Show eye-off icon when password is visible
+        svg.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
+      } else {
+        // Show eye icon when password is hidden
+        svg.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+      }
+    });
+  });
+
+  function showLogin() {
+    loginTab.classList.add('active');
+    registerTab.classList.remove('active');
+    loginContainer.classList.remove('hidden');
+    registerContainer.classList.add('hidden');
+    toggleToRegister.classList.remove('hidden');
+    toggleToLogin.classList.add('hidden');
+    // Clear any form messages
+    document.getElementById('loginError').style.display = 'none';
+    document.getElementById('loginSuccess').style.display = 'none';
+  }
+
+  function showRegister() {
+    registerTab.classList.add('active');
+    loginTab.classList.remove('active');
+    registerContainer.classList.remove('hidden');
+    loginContainer.classList.add('hidden');
+    toggleToRegister.classList.add('hidden');
+    toggleToLogin.classList.remove('hidden');
+    // Clear any form messages
+    document.getElementById('registerError').style.display = 'none';
+    document.getElementById('registerSuccess').style.display = 'none';
+  }
+
+  loginTab.addEventListener('click', showLogin);
+  registerTab.addEventListener('click', showRegister);
+  document.getElementById('showRegister').addEventListener('click', e => {
+    e.preventDefault();
+    showRegister();
+  });
+  document.getElementById('showLogin').addEventListener('click', e => {
+    e.preventDefault();
+    showLogin();
+  });
+
+  // Login
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    const btn = document.getElementById('loginBtn');
+    const errorEl = document.getElementById('loginError');
+    const successEl = document.getElementById('loginSuccess');
+
+    btn.disabled = true;
+    btn.textContent = 'Signing In...';
+    errorEl.style.display = 'none';
+    successEl.style.display = 'none';
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      // onAuthStateChanged will handle redirect
+    } catch (error) {
+      let msg = "Login failed. Please try again.";
+      if (error.code === 'auth/user-not-found') msg = "No account found with this email.";
+      if (error.code === 'auth/wrong-password') msg = "Incorrect password.";
+      if (error.code === 'auth/invalid-email') msg = "Invalid email format.";
+      
+      errorEl.textContent = msg;
+      errorEl.style.display = 'block';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Sign In';
+    }
+  });
+
+  // Register
+  registerForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('registerBtn');
+    const errorEl = document.getElementById('registerError');
+    const successEl = document.getElementById('registerSuccess');
+
+    const teacherData = {
+      fullName: document.getElementById('fullName').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      idNumber: document.getElementById('idNumber').value.trim(),
+      tscNumber: document.getElementById('tscNumber').value.trim() || null,
+      kraPin: document.getElementById('kraPin').value.trim() || null,
+      phone: document.getElementById('phone').value.trim(),
+      address: document.getElementById('address').value.trim(),
+      department: document.getElementById('department').value || null,
+      designation: document.getElementById('designation').value || null,
+      profilePicture: profilePictureUrl.value, // Using the ImgBB link
+      createdAt: new Date().toISOString(),
+      role: "teacher",
+      status: "active"
+    };
+
+    // Validation
+    if (!teacherData.fullName || !teacherData.email || !teacherData.idNumber || !teacherData.phone || !teacherData.address) {
+      errorEl.textContent = "Please fill all required fields (*)";
+      errorEl.style.display = 'block';
+      return;
+    }
+
+    if (!profilePictureUrl.value) {
+      errorEl.textContent = "Please upload a profile picture";
+      errorEl.style.display = 'block';
+      return;
+    }
+
+    if (!document.getElementById('termsAgreement').checked) {
+      errorEl.textContent = "You must agree to the terms and conditions";
+      errorEl.style.display = 'block';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Creating Account...';
+    errorEl.style.display = 'none';
+    successEl.style.display = 'none';
+
+    try {
+      // 1. Create authentication account
+      const { user } = await createUserWithEmailAndPassword(auth, teacherData.email, document.getElementById('password').value);
+
+      // 2. Save teacher data to "teachers" folder in database
+      // Create a unique ID for the teacher record
+      const teacherRef = ref(db, `teachers/${user.uid}`);
+      await set(teacherRef, teacherData);
+
+      // 3. Also save a reference in the users folder (for backward compatibility)
+      const userRef = ref(db, `users/${user.uid}`);
+      await set(userRef, {
+        ...teacherData,
+        uid: user.uid
+      });
+
+      // 4. Add teacher to the teachers list for easy lookup
+      const teachersListRef = ref(db, 'teachersList');
+      const newTeacherRef = push(teachersListRef);
+      await set(newTeacherRef, {
+        uid: user.uid,
+        email: teacherData.email,
+        fullName: teacherData.fullName,
+        department: teacherData.department,
+        designation: teacherData.designation,
+        profilePicture: teacherData.profilePicture,
+        createdAt: teacherData.createdAt
+      });
+
+      successEl.textContent = "Teacher account created successfully! Redirecting...";
+      successEl.style.display = 'block';
+
+      // Clear form after successful registration
+      setTimeout(() => {
+        registerForm.reset();
+        profilePictureInput.value = '';
+        profilePreview.src = "https://i.ibb.co/cadf18f0796ebaedaa486eff1586bdc4/teacher-profile-placeholder.jpg";
+        profilePictureUrl.value = '';
+        profilePictureStatus.textContent = 'No image selected';
+        profilePictureStatus.style.color = '#64748b';
+      }, 1500);
+
+    } catch (error) {
+      let msg = "Registration failed. Please try again.";
+      if (error.code === 'auth/email-already-in-use') msg = "This email is already registered.";
+      if (error.code === 'auth/weak-password') msg = "Password should be at least 6 characters.";
+      if (error.code === 'auth/invalid-email') msg = "Invalid email format.";
+
+      errorEl.textContent = msg;
+      errorEl.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Create Teacher Account';
+    }
+  });
+
+  // Listen for auth state (redirect when logged in)
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      // You can check role later and redirect accordingly
+      setTimeout(() => {
+        window.location.href = "home.html";
+      }, 2000);
+    }
+  });
+
+  // Form clearing functionality
+  document.addEventListener('DOMContentLoaded', function() {
+    // Clear forms when switching tabs
+    loginTab.addEventListener('click', function() {
+      loginForm.reset();
+      document.getElementById('loginError').style.display = 'none';
+      document.getElementById('loginSuccess').style.display = 'none';
+    });
+    
+    registerTab.addEventListener('click', function() {
+      // Don't reset profile picture
+      const currentProfilePic = profilePictureUrl.value;
+      registerForm.reset();
+      profilePictureUrl.value = currentProfilePic;
+      profilePreview.src = currentProfilePic;
+      document.getElementById('registerError').style.display = 'none';
+      document.getElementById('registerSuccess').style.display = 'none';
+    });
+  });
+</script>
+
+</body>
+</html>
